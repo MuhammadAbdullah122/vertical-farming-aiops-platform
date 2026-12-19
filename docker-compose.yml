@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  emqx:
+    image: emqx/emqx:5.5.0
+    container_name: vf_mqtt_broker
+    ports:
+      - "1883:1883"   # MQTT Telemetry Port
+      - "18083:18083" # EMQX Web Dashboard (admin / public)
+    networks:
+      - vf_net
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg15
+    container_name: vf_timescaledb
+    environment:
+      POSTGRES_DB: vertical_farm
+      POSTGRES_USER: aiops_admin
+      POSTGRES_PASSWORD: secure_password_123
+    ports:
+      - "5432:5432"
+    volumes:
+      - ts_data:/var/lib/postgresql/data
+    networks:
+      - vf_net
+
+  grafana:
+    image: grafana/grafana:10.3.1
+    container_name: vf_grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin_password_123
+    ports:
+      - "3000:3000"   # Live Dashboard UI
+    depends_on:
+      - timescaledb
+    networks:
+      - vf_net
+
+networks:
+  vf_net:
+    driver: bridge
+
+volumes:
+  ts_data:
