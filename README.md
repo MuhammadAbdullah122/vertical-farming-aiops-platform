@@ -98,7 +98,3 @@ python sensor_simulator.py
 * **Compliance Frameworks:** Engineered for **IEC 62443** (Industrial Cybersecurity), **HACCP & GlobalG.A.P.** (Food Safety Traceability), and **NIST AI RMF** (AI Risk Management).
 
 ---
-
-## 📄 Included Portfolio Artifacts
-* `Vertical_Farming_AIOps_Complete_Portfolio_Deck.pptx` — 10-Slide Executive & Technical Presentation Deck with Speaker Notes.
-* `Vertical_Farming_AIOps_Technical_Architecture_Report.pdf` — Full Enterprise System Architecture, DFD, Security & Governance Specification.
